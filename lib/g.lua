@@ -3,8 +3,8 @@ local g = nil
 
 if string.find(grid_lib, "midigrid") then
   print("loading grid_lib: ", grid_lib)
-  if pcall(function () include(grid_lib) end) then
-    local alt_grid = include(grid_lib)
+  local ok, alt_grid = pcall(include, grid_lib)
+  if ok and alt_grid and alt_grid.connect then
     g = alt_grid.connect()
   else
     print("grid_lib not installed: ", grid_lib)
