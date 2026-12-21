@@ -2,7 +2,7 @@ local parameters = {}
 local grid_libs = {"grid", "midigrid/lib/mg_128", "midigrid/lib/midigrid", "midigrid/lib/mg_256"}
 local arp_opts = {"off", "scale_up", "scale_down", "chord", "chords"}
 local enable_opts = {"disabled", "enabled"}
-local engines = {"PolyPerc", "MollyThePoly", "MxSamples", "Synthy"}
+local engines = patch.installed_engines()
 
 local patches = patch.mx_samples()
 
@@ -56,9 +56,9 @@ function parameters.init()
   params:add_number("pitfalls_midi_no_start", "midi_start", 60, 71, 60)
   params:add_control("pitfalls_cutoff", "cutoff", controlspec.new(50, 5000, 'exp', 0, 555, 'hz'))
   params:add_number("pitfalls_octave", "octave", 0,8,3)
-  params:add_option("pitfalls_grid_lib", "grid_lib", grid_libs, 3)
+  params:add_option("pitfalls_grid_lib", "grid_lib", grid_libs, 1)
   params:add_option("pitfalls_arpeggiate", "arpeggiate", arp_opts, 1)
-  params:add_option("pitfalls_engine", "engine", engines, 2)
+  params:add_option("pitfalls_engine", "engine", engines, 1)
   params:add_option("pitfalls_patch", "patch", patches, 1)
   params:add_control("pitfalls_tempo_div", "tempo_div", controlspec.new(0.25, 64, 'lin', 0.25, 8, 'd'))
 
@@ -72,6 +72,9 @@ function parameters.init()
 
   -- read default [scriptname]-01.pset from local data folder  
   params:read(norns.state.data .. "pitfalls-01.pset", true)
+  if not engines[params:get("pitfalls_engine")] then
+    params:set("pitfalls_engine", 1, true)
+  end
 end
 
 function parameters.engine()
